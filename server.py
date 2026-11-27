@@ -180,6 +180,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == '__main__':
     initialize()
     port = int(os.environ.get('PORT', '8000'))
-    print(f'Database: {DB_PATH}\nNotice board API: http://127.0.0.1:{port}\nPress Ctrl+C to stop.')
-    ThreadingHTTPServer(('127.0.0.1', port), Handler).serve_forever()
+    host = os.environ.get('HOST', '127.0.0.1')
+    print(f'Database: {DB_PATH}\nNotice board listening on {host}:{port}\nPress Ctrl+C to stop.')
+    ThreadingHTTPServer((host, port), Handler).serve_forever()
 

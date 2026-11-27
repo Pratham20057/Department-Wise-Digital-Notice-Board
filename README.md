@@ -29,3 +29,15 @@ The first run inserts clearly illustrative sample notices. The database file `no
 ## Show notices on department TVs
 
 Build the website and run the server on a computer or campus server that stays on. Connect each TV to that server over the campus network and open its department URL, for example `http://<server-address>:8000/?display=Mechanical%20Engineering`. The display page hides admin controls, fits large screens, refreshes notices every minute, and has a full-screen button. The current server binds to localhost, so other devices cannot reach it until it is configured for campus network access and secured for that environment.
+
+## Deploy on Render
+
+This repository includes a Dockerfile that builds the Vite website and runs the Python API in one Render web service.
+
+1. Push this repository to GitHub and sign in to Render.
+2. In Render, choose **New → Web Service**, connect GitHub, and select this repository and the `main` branch.
+3. Choose **Docker** as the runtime. Keep the Dockerfile path as `./Dockerfile` and the context as the repository root.
+4. For persistent notices, attach a paid persistent disk mounted at `/var/data`. The container stores SQLite at `/var/data/notice_board.db`. Without a disk, the site can run, but notices and the admin account may be lost on restart or redeploy.
+5. Create the service. Render supplies the public HTTPS URL after the first deploy. Open it and create the administrator account before sharing the link.
+
+The TV URLs use the deployed address, for example `https://<your-service>.onrender.com/?display=Mechanical%20Engineering`. Render requires the service to listen on `0.0.0.0` and its `PORT`; the Dockerfile and server are configured for this. Review the app's security and data backup needs before using it for real campus announcements.
