@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+__pycache__/
+*.py[cod]
+notice_board.db
+notice_board.db-shm
+notice_board.db-wal
